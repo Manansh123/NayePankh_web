@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 14% 90%;
+    --foreground: 20 14% 11%;
+    --card: 30 14% 90%;
+    --card-foreground: 20 14% 11%;
+    --popover: 30 14% 90%;
+    --popover-foreground: 20 14% 11%;
+    --primary: 18 54% 47%;
+    --primary-foreground: 30 14% 95%;
+    --secondary: 20 14% 11%;
+    --secondary-foreground: 30 14% 95%;
+    --muted: 30 10% 75%;
+    --muted-foreground: 30 6% 46%;
+    --accent: 18 54% 47%;
+    --accent-foreground: 30 14% 95%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 20 14% 11%;
+    --input: 20 14% 11%;
+    --ring: 18 54% 47%;
+    --radius: 0.625rem;
+    --sidebar-background: 30 14% 90%;
+    --sidebar-foreground: 20 14% 11%;
+    --sidebar-primary: 18 54% 47%;
+    --sidebar-primary-foreground: 30 14% 95%;
+    --sidebar-accent: 30 14% 90%;
+    --sidebar-accent-foreground: 20 14% 11%;
+    --sidebar-border: 20 14% 11%;
+    --sidebar-ring: 18 54% 47%;
+
+    --color-bg: #EDE9E4;
+    --color-bg-dark: #1F1B18;
+    --color-surface: #F6F4F1;
+    --color-surface-dark: #2C2723;
+    --color-section-accent: #1F1B18;
+    --color-section-accent-alt: #2C2723;
+    --color-text: #1F1B18;
+    --color-text-light: #F6F4F1;
+    --color-on-dark: #F6F4F1;
+    --color-accent: #B85C38;
+    --color-accent-hover: #9A4A2C;
+    --color-muted: #7A746C;
+    --color-nav-bg: rgba(237, 233, 228, 0.92);
+    --color-border-subtle: rgba(31, 27, 24, 0.06);
+    --color-btn-primary-bg: #1F1B18;
+    --color-btn-primary-text: #F6F4F1;
+
+    /* Fixed inverse palette — never flips with theme; use on dark sections */
+    --color-inverse-bg: #1F1B18;
+    --color-inverse-bg-alt: #2C2723;
+    --color-inverse-text: #F6F4F1;
+    --color-inverse-text-muted: rgba(246, 244, 241, 0.78);
+    --color-inverse-text-subtle: rgba(246, 244, 241, 0.55);
+    --color-inverse-border: rgba(246, 244, 241, 0.1);
+
+    --font-display: "DM Serif Display", serif;
+    --font-heading: "Poppins", sans-serif;
+    --font-body: "Inter", sans-serif;
+    --font-accent: "Caveat", cursive;
+  }
+
+  .dark {
+    --background: 20 14% 11%;
+    --foreground: 30 14% 95%;
+    --card: 20 10% 15%;
+    --card-foreground: 30 14% 95%;
+    --popover: 20 10% 15%;
+    --popover-foreground: 30 14% 95%;
+    --primary: 18 54% 47%;
+    --primary-foreground: 30 14% 95%;
+    --secondary: 30 14% 95%;
+    --secondary-foreground: 20 14% 11%;
+    --muted: 30 6% 46%;
+    --muted-foreground: 30 10% 75%;
+    --accent: 18 54% 47%;
+    --accent-foreground: 30 14% 95%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 14% 95%;
+    --input: 30 14% 95%;
+    --ring: 18 54% 47%;
+    --sidebar-background: 20 14% 11%;
+    --sidebar-foreground: 30 14% 95%;
+    --sidebar-primary: 18 54% 47%;
+    --sidebar-primary-foreground: 30 14% 95%;
+    --sidebar-accent: 20 10% 15%;
+    --sidebar-accent-foreground: 30 14% 95%;
+    --sidebar-border: 30 14% 95%;
+    --sidebar-ring: 18 54% 47%;
+
+    --color-bg: #1F1B18;
+    --color-bg-dark: #2C2723;
+    --color-surface: #2C2723;
+    --color-surface-dark: #171411;
+    --color-section-accent: #2C2723;
+    --color-section-accent-alt: #171411;
+    --color-text: #F6F4F1;
+    --color-text-light: #F6F4F1;
+    --color-on-dark: #F6F4F1;
+    --color-accent: #B85C38;
+    --color-accent-hover: #9A4A2C;
+    --color-muted: rgba(246, 244, 241, 0.65);
+    --color-nav-bg: rgba(31, 27, 24, 0.92);
+    --color-border-subtle: rgba(246, 244, 241, 0.06);
+    --color-btn-primary-bg: #F6F4F1;
+    --color-btn-primary-text: #1F1B18;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  .logo-square {
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+  }
+
+  .font-accent {
+    font-family: var(--font-accent);
+  }
+
+  .text-accent {
+    color: var(--color-accent);
+  }
+
+  .bg-accent {
+    background-color: var(--color-accent);
+  }
+
+  .bg-warm {
+    background-color: var(--color-bg);
+  }
+
+  .bg-dark {
+    background-color: var(--color-bg-dark);
+  }
+
+  .bg-surface {
+    background-color: var(--color-surface);
+  }
+
+  .bg-surface-dark {
+    background-color: var(--color-surface-dark);
+  }
+
+  .text-primary-custom {
+    color: var(--color-text);
+  }
+
+  .text-light-custom {
+    color: var(--color-text-light);
+  }
+
+  .text-muted-custom {
+    color: var(--color-muted);
+  }
+
+  /* Dark-background sections — text stays light in every theme */
+  .section-inverse {
+    background-color: var(--color-inverse-bg);
+    color: var(--color-inverse-text);
+  }
+
+  .section-inverse-alt {
+    background-color: var(--color-inverse-bg-alt);
+    color: var(--color-inverse-text);
+  }
+
+  .text-inverse {
+    color: var(--color-inverse-text);
+  }
+
+  .text-inverse-muted {
+    color: var(--color-inverse-text-muted);
+  }
+
+  .text-inverse-subtle {
+    color: var(--color-inverse-text-subtle);
+  }
+
+  .hero-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(2.35rem, 4.8vw + 0.75rem, 4.15rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+@layer utilities {
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+}
